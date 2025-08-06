@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { Text, View, TextInput, TouchableOpacity, ScrollView, FlatList } from "react-native";
+import React, { useState, useEffect, useRef } from "react";
+import { Text, View, TextInput, TouchableOpacity, ScrollView, FlatList, Platform, KeyboardAvoidingView, Keyboard } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 interface Message {
@@ -50,6 +50,33 @@ export default function Page() {
   const [inputText, setInputText] = useState("");
   const [searchText, setSearchText] = useState("");
   const [sidebarVisible, setSidebarVisible] = useState(false);
+  const [keyboardVisible, setKeyboardVisible] = useState(false);
+  const flatListRef = useRef<FlatList>(null);
+
+  useEffect(() => {
+    const keyboardDidShowListener = Keyboard.addListener('keyboardDidShow', () => {
+      setKeyboardVisible(true);
+      // Scroll to bottom when keyboard appears
+      setTimeout(() => {
+        flatListRef.current?.scrollToEnd({ animated: true });
+      }, 100);
+    });
+    const keyboardDidHideListener = Keyboard.addListener('keyboardDidHide', () => {
+      setKeyboardVisible(false);
+    });
+
+    return () => {
+      keyboardDidHideListener?.remove();
+      keyboardDidShowListener?.remove();
+    };
+  }, []);
+
+  // Scroll to bottom when new messages are added
+  useEffect(() => {
+    setTimeout(() => {
+      flatListRef.current?.scrollToEnd({ animated: true });
+    }, 100);
+  }, [messages]);
 
   const sendMessage = () => {
     if (inputText.trim()) {
@@ -93,73 +120,70 @@ export default function Page() {
 
   return (
     <SafeAreaView className="flex-1 bg-gray-900">
-      <View className="flex-1 relative">
-        {/* Main Chat Area - Full Width */}
-        <View className="flex-1 bg-gray-900">
-          {/* Header with sidebar toggle */}
-          <View className="flex-row items-center p-4 border-b border-gray-700">
-            <TouchableOpacity
-              onPress={() => setSidebarVisible(!sidebarVisible)}
-              className="mr-4 p-2 rounded-lg bg-gray-800"
-            >
-              <Text className="text-white text-lg">☰</Text>
-            </TouchableOpacity>
-            <Text className="text-white text-lg font-medium flex-1">Chat</Text>
-          </View>
-          {/* Chat Messages */}
-          <View className="flex-1 p-4">
-            <FlatList
-              data={messages}
-              renderItem={renderMessage}
-              keyExtractor={(item) => item.id}
-              className="flex-1"
-              showsVerticalScrollIndicator={false}
-            />
-          </View>
-
-          {/* Input Area */}
-          <View className="p-4 border-t border-gray-700">
-            <View className="flex-row items-end bg-gray-800 rounded-lg p-3">
-              <TextInput
-                className="flex-1 text-white text-sm max-h-32 min-h-[40px]"
-                placeholder="Type your message..."
-                placeholderTextColor="#9CA3AF"
-                value={inputText}
-                onChangeText={setInputText}
-                multiline
-                textAlignVertical="top"
-              />
+      <KeyboardAvoidingView 
+        className="flex-1"
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        keyboardVerticalOffset={Platform.OS === 'ios' ? 90 : 0}
+        enabled={true}
+      >
+        <View className="flex-1 relative">
+          {/* Main Chat Area - Full Width */}
+          <View className="flex-1 bg-gray-900">
+            {/* Header with sidebar toggle */}
+            <View className="flex-row items-center p-4 border-b border-gray-700">
               <TouchableOpacity
-                onPress={sendMessage}
-                className="ml-3 bg-blue-600 px-4 py-2 rounded-lg"
-                disabled={!inputText.trim()}
+                onPress={() => setSidebarVisible(!sidebarVisible)}
+                className="mr-4 p-2 rounded-lg bg-gray-800"
               >
-                <Text className="text-white text-sm font-medium">Send</Text>
+                <Text className="text-white text-lg">☰</Text>
               </TouchableOpacity>
+              <Text className="text-white text-lg font-medium flex-1">Chat</Text>
             </View>
             
-            {/* Footer Info */}
-            <View className="mt-2 flex-row items-center justify-between">
-              <Text className="text-gray-500 text-xs">
-                Scroll to bottom
-              </Text>
-              <View className="flex-row items-center space-x-4">
-                <Text className="text-gray-500 text-xs">✓ Good candidates</Text>
-                <Text className="text-gray-500 text-xs">📋</Text>
-                <Text className="text-gray-500 text-xs">🔗</Text>
-                <Text className="text-gray-500 text-xs">📎</Text>
-                <Text className="text-gray-500 text-xs">⬆</Text>
+            {/* Chat Messages */}
+            <View className="flex-1 p-4">
+              <FlatList
+                ref={flatListRef}
+                data={messages}
+                renderItem={renderMessage}
+                keyExtractor={(item) => item.id}
+                className="flex-1"
+                showsVerticalScrollIndicator={false}
+                maintainVisibleContentPosition={{
+                  minIndexForVisible: 0,
+                }}
+              />
+            </View>
+
+            {/* Input Area */}
+            <View className="p-4 border-t border-gray-700">
+              <View className="flex-row items-end bg-gray-800 rounded-lg p-3">
+                <TextInput
+                  className="flex-1 text-white text-sm max-h-32 min-h-[40px]"
+                  placeholder="Type your message..."
+                  placeholderTextColor="#9CA3AF"
+                  value={inputText}
+                  onChangeText={setInputText}
+                  multiline
+                  textAlignVertical="top"
+                />
+                <TouchableOpacity
+                  onPress={sendMessage}
+                  className="ml-3 bg-blue-600 px-4 py-2 rounded-lg"
+                  disabled={!inputText.trim()}
+                >
+                  <Text className="text-white text-sm font-medium">Send</Text>
+                </TouchableOpacity>
               </View>
             </View>
           </View>
-        </View>
 
-        {/* Sidebar Overlay */}
+          {/* Sidebar Overlay */}
         {sidebarVisible && (
           <>
             {/* Backdrop */}
             <TouchableOpacity
-              className="absolute inset-0 bg-black bg-opacity-50 z-10"
+              className="absolute inset-0 bg-black/80 backdrop-blur-sm z-10"
               onPress={() => setSidebarVisible(false)}
               activeOpacity={1}
             />
@@ -204,7 +228,8 @@ export default function Page() {
             </View>
           </>
         )}
-      </View>
+        </View>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }
