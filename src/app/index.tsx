@@ -49,7 +49,7 @@ export default function Page() {
 
   const [inputText, setInputText] = useState("");
   const [searchText, setSearchText] = useState("");
-  const [sidebarVisible, setSidebarVisible] = useState(true);
+  const [sidebarVisible, setSidebarVisible] = useState(false);
 
   const sendMessage = () => {
     if (inputText.trim()) {
@@ -93,49 +93,8 @@ export default function Page() {
 
   return (
     <SafeAreaView className="flex-1 bg-gray-900">
-      <View className="flex-1 flex-row">
-        {/* Sidebar */}
-        {sidebarVisible && (
-          <View className="w-80 md:w-80 sm:w-64 bg-gray-800 border-r border-gray-700">
-          {/* Search Header */}
-          <View className="p-4 border-b border-gray-700">
-            <View className="flex-row items-center bg-gray-700 rounded-lg px-3 py-2">
-              <Text className="text-gray-400 mr-2">🔍</Text>
-              <TextInput
-                className="flex-1 text-white text-sm"
-                placeholder="Search conversations..."
-                placeholderTextColor="#9CA3AF"
-                value={searchText}
-                onChangeText={setSearchText}
-              />
-            </View>
-          </View>
-
-          {/* New Chat Button */}
-          <View className="p-4">
-            <TouchableOpacity className="bg-gray-700 p-3 rounded-lg flex-row items-center justify-center">
-              <Text className="text-white text-sm font-medium">+ New Chat</Text>
-            </TouchableOpacity>
-          </View>
-
-          {/* Conversations List */}
-          <ScrollView className="flex-1">
-            <FlatList
-              data={conversations}
-              renderItem={renderConversation}
-              keyExtractor={(item) => item.id}
-              scrollEnabled={false}
-            />
-          </ScrollView>
-
-          {/* Bottom Section */}
-          <View className="p-4 border-t border-gray-700">
-            <Text className="text-gray-400 text-xs">Reasoning</Text>
-          </View>
-          </View>
-        )}
-
-        {/* Main Chat Area */}
+      <View className="flex-1 relative">
+        {/* Main Chat Area - Full Width */}
         <View className="flex-1 bg-gray-900">
           {/* Header with sidebar toggle */}
           <View className="flex-row items-center p-4 border-b border-gray-700">
@@ -194,6 +153,57 @@ export default function Page() {
             </View>
           </View>
         </View>
+
+        {/* Sidebar Overlay */}
+        {sidebarVisible && (
+          <>
+            {/* Backdrop */}
+            <TouchableOpacity
+              className="absolute inset-0 bg-black bg-opacity-50 z-10"
+              onPress={() => setSidebarVisible(false)}
+              activeOpacity={1}
+            />
+            
+            {/* Sidebar */}
+            <View className="absolute left-0 top-0 bottom-0 w-80 bg-gray-800 border-r border-gray-700 z-20">
+              {/* Search Header */}
+              <View className="p-4 border-b border-gray-700">
+                <View className="flex-row items-center bg-gray-700 rounded-lg px-3 py-2">
+                  <Text className="text-gray-400 mr-2">🔍</Text>
+                  <TextInput
+                    className="flex-1 text-white text-sm"
+                    placeholder="Search conversations..."
+                    placeholderTextColor="#9CA3AF"
+                    value={searchText}
+                    onChangeText={setSearchText}
+                  />
+                </View>
+              </View>
+
+              {/* New Chat Button */}
+              <View className="p-4">
+                <TouchableOpacity className="bg-gray-700 p-3 rounded-lg flex-row items-center justify-center">
+                  <Text className="text-white text-sm font-medium">+ New Chat</Text>
+                </TouchableOpacity>
+              </View>
+
+              {/* Conversations List */}
+              <ScrollView className="flex-1">
+                <FlatList
+                  data={conversations}
+                  renderItem={renderConversation}
+                  keyExtractor={(item) => item.id}
+                  scrollEnabled={false}
+                />
+              </ScrollView>
+
+              {/* Bottom Section */}
+              <View className="p-4 border-t border-gray-700">
+                <Text className="text-gray-400 text-xs">Reasoning</Text>
+              </View>
+            </View>
+          </>
+        )}
       </View>
     </SafeAreaView>
   );
