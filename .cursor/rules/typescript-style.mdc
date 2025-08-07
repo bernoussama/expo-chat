@@ -1,0 +1,11 @@
+---
+globs: *.ts,*.tsx
+---
+# TypeScript and Component Style
+
+- Always type component props and complex state. Avoid `any`.
+- Use `export default` only for Expo Router pages under `src/app/**`. Use named exports elsewhere.
+- Prefer imports via the `@/*` alias (configured in [`tsconfig.json`](mdc:tsconfig.json)).
+- Keep components small and focused; extract reusable UI into well-named components.
+- Use early returns and clear guard clauses; avoid deep nesting.
+- When using React Native primitives, prefer NativeWind `className` for consistent styling and theming.

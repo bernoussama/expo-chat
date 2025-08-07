@@ -1,0 +1,9 @@
+---
+alwaysApply: true
+---
+# Git Workflow and Commit Policy
+
+- Use GitHub Flow: create a short-lived feature branch per task from the active integration branch (here `dev`). Open a PR into `dev`. Never merge directly into `main`.
+- Keep changes small and focused. Follow KISS (Keep It Simple, Stupid).
+- Commit when a bug is successfully fixed or a feature is successfully implemented. Write clear messages (e.g., `fix: ...`, `feat: ...`, `chore: ...`).
+- Scripts: see [`package.json`](mdc:package.json). Validate builds locally before opening PRs.

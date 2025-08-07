@@ -1,0 +1,10 @@
+---
+globs: *.tsx
+---
+# NativeWind + Tailwind
+
+- Use `className` on React Native components; it is enabled via NativeWind preset in [`babel.config.js`](mdc:babel.config.js) and [`tailwind.config.js`](mdc:tailwind.config.js).
+- Color tokens: Use keys extended in Tailwind to match theme tokens, e.g. `bg-dark-bg`, `bg-dark-surface`, `border-dark-border`, `text-dark-text`, `bg-primary-500`.
+- Tailwind scans `src/**/*.{js,jsx,ts,tsx}`; ensure classes exist at build time (no dynamic string concatenation that hides class names).
+- Hover utilities are enabled on supported platforms (`future.hoverOnlyWhenSupported`), so `hover:*` works on web.
+- Keep styles composable: prefer utility classes over long inline styles for consistency and theming.

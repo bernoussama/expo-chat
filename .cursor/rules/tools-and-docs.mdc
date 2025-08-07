@@ -1,0 +1,15 @@
+---
+alwaysApply: true
+---
+# Tools and Documentation
+
+- Prefer using the Context7 MCP server to look up documentation and API references while working in this repo.
+- When adding or updating code, consult:
+  - Expo Router docs (routing, layouts)
+  - NativeWind/Tailwind docs (class support for RN)
+  - TypeScript handbook for types and best practices
+- Project references:
+  - Babel config: [`babel.config.js`](mdc:babel.config.js)
+  - Metro config: [`metro.config.js`](mdc:metro.config.js)
+  - Tailwind config: [`tailwind.config.js`](mdc:tailwind.config.js)
+  - TS paths: [`tsconfig.json`](mdc:tsconfig.json)

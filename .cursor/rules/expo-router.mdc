@@ -1,0 +1,10 @@
+---
+description: Expo Router usage in this project
+---
+# Expo Router Conventions
+
+- Layouts: The app-wide layout is in [`src/app/_layout.tsx`](mdc:src/app/_layout.tsx) and should render `<Slot />` from `expo-router`.
+- Pages: Files under `src/app/**` become routes automatically. The root route is [`src/app/index.tsx`](mdc:src/app/index.tsx).
+- Exports: Pages must `export default` a React component. Avoid named default collisions.
+- Navigating: Prefer `Link` and hooks from `expo-router` (`useRouter`, `useLocalSearchParams`) for navigation and params.
+- Filesystem routing: Use segments (e.g., `(group)`), dynamic routes like `[id].tsx`, and catch-all as `[...]` per Expo Router docs.

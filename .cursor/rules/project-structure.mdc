@@ -1,0 +1,17 @@
+---
+alwaysApply: true
+---
+# Project Structure and Conventions
+
+- Entry uses Expo Router. Main layout is [`src/app/_layout.tsx`](mdc:src/app/_layout.tsx); the root screen is [`src/app/index.tsx`](mdc:src/app/index.tsx). Pages under `src/app` are auto-routed by file system.
+- TypeScript path alias `@/*` resolves to `src/*` as configured in [`tsconfig.json`](mdc:tsconfig.json).
+- Styling is via NativeWind/Tailwind. Tailwind scans `src/**/*` per [`tailwind.config.js`](mdc:tailwind.config.js) and loads global styles from [`src/global.css`](mdc:src/global.css). NativeWind is configured in [`babel.config.js`](mdc:babel.config.js) and Metro in [`metro.config.js`](mdc:metro.config.js).
+- Design tokens live in [`src/theme/index.ts`](mdc:src/theme/index.ts) and [`src/theme/colors.ts`](mdc:src/theme/colors.ts). Tailwind color keys mirror these tokens (e.g., `bg-dark-bg`, `border-dark-border`, `bg-primary-500`).
+- Expo app configuration is in [`app.json`](mdc:app.json). Hermes is enabled and `expo-router` plugin is configured.
+- Useful scripts in [`package.json`](mdc:package.json): `start`, `android`, `ios`, `web`, and `deploy`.
+
+Conventions
+
+- Page components under `src/app/**` must `export default` a React component. Shared modules should prefer named exports.
+- Prefer imports using the `@/*` alias for anything under `src/`.
+- Prefer `className` with Tailwind utilities for React Native components instead of inline `style` when feasible.
